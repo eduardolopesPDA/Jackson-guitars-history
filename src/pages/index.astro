@@ -12,9 +12,11 @@ import Base from '../layouts/Base.astro';
     </nav>
   </header>
 
-  <!-- camada 1: títulos que ficam ATRÁS da guitarra -->
+  <!-- camada 0: o vídeo da abertura (frames controlados pela rolagem) -->
+  <canvas id="seq" aria-hidden="true"></canvas>
+
+  <!-- camada 1: títulos que ficam ATRÁS da guitarra 3D -->
   <div class="layer-back" aria-hidden="true">
-    <p class="title back" data-anim="back">Da madeira</p>
     <p class="title back" data-ch="madeira">Bordo</p>
   </div>
 
@@ -26,6 +28,7 @@ import Base from '../layouts/Base.astro';
     <section id="abertura" class="chapter" aria-labelledby="t-abertura">
       <div class="pin">
         <h1 id="t-abertura" class="sr-only">Da madeira ao palco</h1>
+        <p class="title front" data-anim="back" aria-hidden="true">Da madeira</p>
         <p class="title front" data-anim="front" aria-hidden="true">ao palco</p>
         <p class="beat" data-beat="1">Uma guitarra Jackson começa muito antes do primeiro acorde.</p>
         <p class="beat" data-beat="2">Vamos montar uma, peça por peça.</p>

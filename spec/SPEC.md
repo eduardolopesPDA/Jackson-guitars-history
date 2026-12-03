@@ -154,3 +154,10 @@ Tópicos a pesquisar: a origem da marca (prólogo); madeiras; construção neck-
   3. modelar no Blender.
 
   A coreografia move só peças com nome (`upper`, `lower`, `center`, `spine`, `board`, `pickups`, `bridge`, `strings`, `controls`, `block`). Qualquer modelo novo que siga esses nomes entra sem mudar a animação.
+- **Abertura em vídeo de IA (03/12/2026):** a guitarra em código da abertura foi trocada por um vídeo gerado pelo Eduardo no Dreamina AI (5 s, 1280×720, 120 frames em WebP, em `public/abertura/`), controlado pela rolagem. Decisões:
+  - A **marca d'água "Dreamina AI" fica**: o vídeo é exibido inteiro, sem cortar as bordas. Nos créditos, entra "vídeo da guitarra gerado com Dreamina AI".
+  - O headstock tem um **rabisco ilegível inventado pela IA**. Não é o logo da marca; foi aceito.
+  - O corpo do vídeo é uma **estrela de 4 pontas**, não a Rhoads do roteiro. O esboço do prólogo continua sendo a Rhoads (é o fato histórico). Mas o elo "o traço do esboço vira a linha da CNC" (cap. 2) precisa ser revisto quando os capítulos seguintes forem feitos.
+  - Sem fundo recortável: os dois títulos da abertura ficam **na frente** do vídeo.
+  - No celular, o frame é **girado 90°** para a guitarra ficar em pé.
+  - A guitarra 3D em código continua no projeto: é ela que vira o bloco cru do capítulo 1 e que vai ser usada nas próximas etapas. O estado "explodido" dela (`applyOpening`) fica guardado.

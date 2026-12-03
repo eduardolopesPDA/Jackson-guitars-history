@@ -84,5 +84,19 @@ export function createChoreo(stage) {
     stage.invalidate();
   }
 
-  return { applyOpening };
+  /**
+   * Só o bloco cru (a abertura em vídeo termina aqui).
+   * k 0→1 faz o bloco surgir com um leve exagero.
+   */
+  function showBlock(k) {
+    setFinish(guitar.materials, 0);
+    for (const node of Object.values(nodes)) node.visible = false;
+    P.body.whole.visible = false;
+    P.block.visible = k > 0;
+    P.block.scale.setScalar(Math.max(0.001, backOut(clamp01(k))));
+    guitar.root.rotation.set(0, 0, 0);
+    stage.invalidate();
+  }
+
+  return { applyOpening, showBlock };
 }

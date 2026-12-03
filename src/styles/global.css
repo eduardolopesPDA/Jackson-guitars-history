@@ -29,6 +29,15 @@ body {
   transition: background-color 0s;
 }
 
+#seq {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
 .layer-back {
   position: fixed;
   inset: 0;
@@ -116,7 +125,8 @@ body {
 .hint {
   position: absolute;
   z-index: 3;
-  right: clamp(16px, 4vw, 40px);
+  left: 50%;
+  translate: -50% 0;
   bottom: clamp(24px, 7vh, 72px);
   font-size: 0.72rem;
   letter-spacing: 0.16em;
@@ -128,6 +138,7 @@ body {
 #abertura { height: 460vh; }
 [data-anim="back"] { top: 9vh; }
 #abertura .front { bottom: 15vh; }
+#abertura .title { text-shadow: 0 4px 40px rgba(0, 0, 0, 0.35); }
 
 /* ---------- capítulo 1 (prévia) ---------- */
 #madeira { height: 160vh; color: #2a1d10; --muted: #6f5638; }
