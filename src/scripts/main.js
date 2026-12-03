@@ -136,6 +136,9 @@ export async function boot() {
       onUpdate: st => {
         const done = st.progress > 0.85;
         ab.block = done ? 1 : 0;
+        // uma frase de cada vez, sem animação
+        gsap.set('[data-beat="1"]', { autoAlpha: st.progress < 0.4 ? 1 : 0 });
+        gsap.set('[data-beat="2"]', { autoAlpha: st.progress >= 0.4 && !done ? 1 : 0 });
         seqCanvas.style.opacity = done ? 0 : 1;
         applyAbertura();
       },

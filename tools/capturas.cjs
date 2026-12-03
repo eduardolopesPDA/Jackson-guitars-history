@@ -18,6 +18,7 @@ const STOPS = (process.env.STOPS || '#abertura:0,#abertura:0.3,#abertura:0.45,#a
 const VP = {
   desktop: { width: 1440, height: 900 },
   mobile: { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 1 },
+  tablet: { width: 820, height: 1180, isMobile: true, hasTouch: true, deviceScaleFactor: 1 },
 }[mode];
 
 (async () => {

@@ -130,9 +130,9 @@ Tópicos a pesquisar: a origem da marca (prólogo); madeiras; construção neck-
 | 2. Roteiro | capítulos, batidas, textos e **coreografia da guitarra 3D** (`docs/roteiro.md`) | ✅ 03/12/2026 (Rhoads como guitarra principal; catálogo com transformação) |
 | 3. Identidade + guitarra | a guitarra 3D modelada + a abertura | ✅ 03/12/2026 (a abertura depois virou vídeo de IA) |
 | 4. Base | página inteira em PT e EN: prólogo, abertura, 5 capítulos de construção com a guitarra 3D e o catálogo com a transformação | ✅ 03/12/2026 |
-| 5. Filme | partículas (serragem, faíscas, fumaça, poeira de luz), reação ao corte por capítulo, barra de capítulos e "Assistir como filme"; **sem som** (decisão de 03/12/2026) | capturas ← entregue em 03/12/2026 |
-| 6. Fechamento | catálogo, `/fontes/`, créditos | capturas |
-| 7. Revisão | 390 / 820 / 1440 px + movimento reduzido | relatório |
+| 5. Filme | partículas (serragem, faíscas, fumaça, poeira de luz), reação ao corte por capítulo, barra de capítulos e "Assistir como filme"; **sem som** (decisão de 03/12/2026) | ✅ 03/12/2026 |
+| 6. Fechamento | catálogo, `/fontes/` e `/en/sources/` (status, fontes agrupadas, correções, o que ficou de fora, sites bloqueados, origem das imagens), créditos e link no rodapé | capturas ← entregue em 03/12/2026 |
+| 7. Revisão | 390 / 820 / 1440 px + movimento reduzido, em PT e EN: zero rolagem lateral e zero erros de console. Corrigido: botão e pontos do topo sobre o rótulo e os títulos no celular/tablet; botões do catálogo sobre a guitarra no celular; reflexo estourado do foco no palco; frases da abertura sobrepostas com movimento reduzido | relatório ← entregue em 03/12/2026 |
 | 8. Entrega | commit, publicação, README (sem setup) | **explícita a cada commit, push e deploy** |
 
 ## 10. Critérios de aceite

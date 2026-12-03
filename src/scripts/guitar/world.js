@@ -131,10 +131,10 @@ export function createWorld(stage, fx = null, { reduced = false } = {}) {
     const spot = range(p5, 0.03, 0.18) * (1 - cat);
     const beam = range(p5, 0.27, 0.4) * (1 - cat);
     stage.scene.environmentIntensity = 0.6 * (1 - 0.75 * dark) + 0.25 * beam;
-    lights.key.intensity = 1.05 * (1 - 0.85 * dark) + 0.5 * beam;
+    lights.key.intensity = 1.05 * (1 - 0.85 * dark) + 0.3 * beam;
     lights.rim.intensity = 1.1 * (1 - 0.6 * dark) + 1.4 * beam;
     lights.rim.color.set(beam > 0 ? 0xffb25a : 0xbfd4ff);
-    lights.spot.intensity = 4 * spot;
+    lights.spot.intensity = (stage.view.portrait ? 2.2 : 3.2) * spot;
     lights.beams.visible = beam > 0.01;
     lights.beamMat.opacity = 0.14 * beam;
     lights.beams.children.forEach((c, i) => { c.rotation.z = c.userData.base + Math.sin(p5 * 6 + i) * 0.18; });
@@ -147,8 +147,10 @@ export function createWorld(stage, fx = null, { reduced = false } = {}) {
     guitar.root.rotation.set(-0.32 * tilt - 0.16 * hero, 0.12 * tilt + 0.5 * hero, 0);
     // na construção, a guitarra abre espaço para a narração (embaixo, à esquerda)
     const room = range(T, 0, 0.25) * (1 - cat);
-    guitar.root.position.set(9 * room, 5 * room, 0);
-    guitar.root.scale.setScalar(1 - 0.08 * room);
+    // no catálogo em pé (celular/tablet), a guitarra sobe e diminui para os botões caberem embaixo
+    const catLift = stage.view.portrait ? cat : 0;
+    guitar.root.position.set(9 * room + 16 * catLift, 5 * room, 0);
+    guitar.root.scale.setScalar((1 - 0.08 * room) * (1 - 0.22 * catLift));
 
     // catálogo: o corpo da construção sai, o do catálogo entra
     guitar.catalog.group.visible = cat >= 0.02;
