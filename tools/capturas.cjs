@@ -32,7 +32,7 @@ const VP = {
   const errs = [];
   p.on('pageerror', e => errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-  await p.goto(BASE + '/', { waitUntil: 'networkidle0', timeout: 60000 });
+  await p.goto(BASE + (process.env.PAGE || '/'), { waitUntil: 'networkidle0', timeout: 60000 });
   await new Promise(r => setTimeout(r, 2500));
 
   for (const [i, s] of STOPS.entries()) {
@@ -46,6 +46,25 @@ const VP = {
     const file = path.join(OUT, `${mode}${reduce ? '-reduce' : ''}-${String(i).padStart(2, '0')}-${s.sel.slice(1)}-${s.p}.png`);
     await p.screenshot({ path: file });
     console.log(file);
+  }
+  // folha de contato: todas as capturas numa grade (SHEET=colunas)
+  if (process.env.SHEET) {
+    const cols = +process.env.SHEET || 3;
+    const files = fs.readdirSync(OUT).filter(n => n.startsWith(mode + (reduce ? '-reduce' : '') + '-') && n.endsWith('.png') && !n.includes('folha'));
+    files.sort();
+    const html = '<body style="margin:0;background:#222;display:grid;grid-template-columns:repeat(' + cols + ',1fr);gap:4px">' +
+      files.map(n => '<figure style="margin:0;position:relative"><img style="width:100%;display:block" src="' + n + '"><figcaption style="position:absolute;left:4px;top:4px;background:#000c;color:#fff;font:12px sans-serif;padding:2px 4px">' + n.replace(/.png$/, '') + '</figcaption></figure>').join('') + '</body>';
+    const sp = await b.newPage();
+    await sp.setViewport({ width: 1800, height: 1000 });
+    const sheetFile = path.join(OUT, 'folha.html');
+    fs.writeFileSync(sheetFile, html);
+    await sp.goto('file:///' + sheetFile.split(path.sep).join('/'), { waitUntil: 'load' });
+    for (let k = 0, i = 0; i < files.length; k++, i += cols * 3) {
+      await sp.evaluate((i, n) => { document.querySelectorAll('figure').forEach((f, j) => { f.style.display = j >= i && j < i + n ? '' : 'none'; }); }, i, cols * 3);
+      const out = path.join(OUT, `folha-${mode}${reduce ? '-reduce' : ''}-${k + 1}.png`);
+      await sp.screenshot({ path: out, fullPage: true });
+      console.log(out);
+    }
   }
   const overflow = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   console.log('rolagem lateral:', overflow ? 'SIM' : 'não');
