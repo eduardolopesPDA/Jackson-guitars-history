@@ -22,7 +22,7 @@ Cada troca de cena tem uma reação própria (uma luminária que pisca, um risco
 
 ## Como foi feito
 
-O site foi construído com o kit de sites narrativos que nasceu do projeto [Metallica 1983–1991](https://github.com/eduardolopesPDA/Metallica-Fan-Page): briefing e spec, pesquisa com status e fonte para cada fato, roteiro, identidade por capítulo, e só então o código, com aprovação a cada etapa. A spec, o documento de conteúdo e o roteiro estão em [`spec/`](spec/) e [`docs/`](docs/).
+O site foi construído com o kit de sites narrativos que nasceu do meu projeto [Metallica 1983–1991](https://github.com/eduardolopesPDA/Metallica-Fan-Page): briefing e spec, pesquisa com status e fonte para cada fato, roteiro, identidade por capítulo, e só então o código, com aprovação a cada etapa. A spec, o documento de conteúdo e o roteiro estão em [`spec/`](spec/) e [`docs/`](docs/).
 
 A guitarra é desenhada inteiramente em código: contornos feitos à mão, extrudados com bordas chanfradas, veios de madeira gerados na hora e peças separadas para poderem ser montadas e desmontadas. A cena é calculada a partir do progresso de cada capítulo, por isso rolar para trás desmonta a guitarra exatamente na ordem inversa. A abertura é um vídeo gerado com IA (Dreamina AI) e controlado frame a frame pela rolagem.
 
