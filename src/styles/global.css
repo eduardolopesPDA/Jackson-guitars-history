@@ -1,0 +1,149 @@
+/* =========================================================
+   BASE — tipografia, cores e camadas.
+   Camadas (contexto de empilhamento raiz):
+     1  títulos "atrás" da guitarra
+     2  canvas da guitarra (fixo, transparente)
+     3  títulos "na frente", narração e interface
+   Nenhum contêiner de seção cria contexto próprio, para os
+   títulos poderem ficar atrás ou na frente do canvas.
+   ========================================================= */
+:root {
+  --bg: #0b0b0c;
+  --ink: #efe6d6;
+  --muted: color-mix(in srgb, var(--ink) 62%, transparent);
+  --red: #d2202a;
+  --display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --sans: 'Inter Variable', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  overflow-x: clip;
+  transition: background-color 0s;
+}
+
+.layer-back {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: clip;
+}
+
+#stage {
+  filter: var(--shadow, none);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.topbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px clamp(16px, 4vw, 40px);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  mix-blend-mode: difference;
+}
+.topbar strong { color: #fff; font-weight: 700; }
+.lang { display: flex; gap: 10px; }
+.lang [aria-current] { color: #fff; }
+
+/* ---------- capítulos ---------- */
+.chapter { position: relative; }
+.pin {
+  /* sticky sempre cria camada própria: fica inteira acima do canvas */
+  z-index: 3;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+}
+
+.title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  font-size: clamp(4.2rem, 17.5vw, 19rem);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.title[data-ch] { visibility: hidden; }
+
+.beat {
+  position: absolute;
+  z-index: 3;
+  left: clamp(16px, 4vw, 40px);
+  bottom: clamp(24px, 7vh, 72px);
+  max-width: min(34ch, calc(100vw - 32px));
+  margin: 0;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  text-wrap: balance;
+}
+.cartela {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hint {
+  position: absolute;
+  z-index: 3;
+  right: clamp(16px, 4vw, 40px);
+  bottom: clamp(24px, 7vh, 72px);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- abertura ---------- */
+#abertura { height: 460vh; }
+[data-anim="back"] { top: 9vh; }
+#abertura .front { bottom: 15vh; }
+
+/* ---------- capítulo 1 (prévia) ---------- */
+#madeira { height: 160vh; color: #2a1d10; --muted: #6f5638; }
+[data-ch="madeira"] { top: 12vh; color: #c9a46a; }
+
+@media (max-aspect-ratio: 85/100) {
+  [data-anim="back"] { top: 14vh; }
+  #abertura .front { bottom: 26vh; }
+  .title { font-size: clamp(4rem, 21vw, 12rem); }
+}
+
+/* sem JS ou com movimento reduzido: tudo visível e parado */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}

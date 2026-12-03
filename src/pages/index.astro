@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Jackson: da madeira ao palco"
+  description="Projeto conceitual e não oficial: como uma guitarra Jackson vai da madeira ao palco, contado pela rolagem."
+>
+  <header class="topbar">
+    <span><strong>Jackson</strong> · da madeira ao palco</span>
+    <nav class="lang" aria-label="Idioma">
+      <span aria-current="true">PT</span><span>EN</span>
+    </nav>
+  </header>
+
+  <!-- camada 1: títulos que ficam ATRÁS da guitarra -->
+  <div class="layer-back" aria-hidden="true">
+    <p class="title back" data-anim="back">Da madeira</p>
+    <p class="title back" data-ch="madeira">Bordo</p>
+  </div>
+
+  <!-- camada 2: a guitarra -->
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <!-- camada 3: títulos na frente, narração e interface -->
+  <main>
+    <section id="abertura" class="chapter" aria-labelledby="t-abertura">
+      <div class="pin">
+        <h1 id="t-abertura" class="sr-only">Da madeira ao palco</h1>
+        <p class="title front" data-anim="front" aria-hidden="true">ao palco</p>
+        <p class="beat" data-beat="1">Uma guitarra Jackson começa muito antes do primeiro acorde.</p>
+        <p class="beat" data-beat="2">Vamos montar uma, peça por peça.</p>
+        <span class="hint" data-anim="hint" aria-hidden="true">Role ↓</span>
+      </div>
+    </section>
+
+    <section id="madeira" class="chapter" aria-labelledby="t-madeira">
+      <div class="pin">
+        <h2 id="t-madeira" class="sr-only">Capítulo 1 — Madeira: bordo</h2>
+        <p class="beat">
+          <span class="cartela">Capítulo 1 · Madeira</span>
+          A primeira Concorde era toda de bordo: um bloco no centro e duas "asas" coladas dos lados.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    import { boot } from '../scripts/main.js';
+    boot();
+  </script>
+</Base>
