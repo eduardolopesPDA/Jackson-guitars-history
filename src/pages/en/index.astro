@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import Site from '../../components/Site.astro';
+import { UI } from '../../data/content.js';
+const ui = UI.en;
+---
+<Base title={ui.title} description={ui.description} lang="en">
+  <Site lang="en" />
+  <script>
+    import { boot } from '../../scripts/main.js';
+    boot();
+  </script>
+</Base>

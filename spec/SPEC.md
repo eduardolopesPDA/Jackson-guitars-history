@@ -128,8 +128,8 @@ Tópicos a pesquisar: a origem da marca (prólogo); madeiras; construção neck-
 | 0. Briefing | esta spec | ✅ aprovada em 03/12/2026 |
 | 1. Conteúdo | documento de fatos com status e fontes (`docs/conteudo.md`) | ✅ 03/12/2026 (Warrior fora) |
 | 2. Roteiro | capítulos, batidas, textos e **coreografia da guitarra 3D** (`docs/roteiro.md`) | ✅ 03/12/2026 (Rhoads como guitarra principal; catálogo com transformação) |
-| 3. Identidade + guitarra | a guitarra 3D modelada + uma seção modelo funcionando (abertura) | **explícita** ← entregue em 03/12/2026, aguardando |
-| 4. Base | página com todos os capítulos | capturas |
+| 3. Identidade + guitarra | a guitarra 3D modelada + a abertura | ✅ 03/12/2026 (a abertura depois virou vídeo de IA) |
+| 4. Base | página inteira em PT e EN: prólogo, abertura, 5 capítulos de construção com a guitarra 3D e o catálogo com a transformação | capturas ← entregue em 03/12/2026 |
 | 5. Filme | coreografia 3D completa, texto em camadas, partículas, rolagem automática | capturas |
 | 6. Fechamento | catálogo, `/fontes/`, créditos | capturas |
 | 7. Revisão | 390 / 820 / 1440 px + movimento reduzido | relatório |
@@ -160,4 +160,6 @@ Tópicos a pesquisar: a origem da marca (prólogo); madeiras; construção neck-
   - O corpo do vídeo é uma **estrela de 4 pontas**, não a Rhoads do roteiro. O esboço do prólogo continua sendo a Rhoads (é o fato histórico). Mas o elo "o traço do esboço vira a linha da CNC" (cap. 2) precisa ser revisto quando os capítulos seguintes forem feitos.
   - Sem fundo recortável: os dois títulos da abertura ficam **na frente** do vídeo.
   - No celular, o frame é **girado 90°** para a guitarra ficar em pé.
-  - A guitarra 3D em código continua no projeto: é ela que vira o bloco cru do capítulo 1 e que vai ser usada nas próximas etapas. O estado "explodido" dela (`applyOpening`) fica guardado.
+  - A guitarra 3D em código continua no projeto: ela vira o bloco cru do capítulo 1 e é construída nos capítulos 1 a 5 (`world.js`). O estado "explodido" da abertura em código foi removido (está no histórico do Git).
+- **Vídeos dos capítulos (03/12/2026):** foram passadas ao Eduardo specs de vídeo para os capítulos 1 a 5, com menos de 4.000 caracteres cada, fora do Git. Se algum vídeo sair bom, ele substitui a guitarra em código daquele capítulo. Se não, fica o código.
+- **Etapa 5 (filme):** partículas (serragem, faíscas, poeira), barra de progresso com os capítulos, rolagem automática ("Assistir como filme") e som opcional.

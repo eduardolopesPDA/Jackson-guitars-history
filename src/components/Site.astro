@@ -1,0 +1,137 @@
+---
+/* A página inteira, em um idioma. Tudo vem de src/data/content.js. */
+import { UI, THEMES, PROLOGO, ABERTURA, CHAPTERS, CATALOGO, TIMELINE } from '../data/content.js';
+import { OUTLINES, sampleOutline } from '../scripts/guitar/shapes.js';
+
+const { lang = 'pt' } = Astro.props;
+const ui = UI[lang];
+const L = o => (o ? o[lang] : '');
+const len = s => Math.max(3, [...(s || '')].length);
+
+// o esboço de 1980: o contorno da Rhoads como traço de lápis (SVG)
+const sk = sampleOutline(OUTLINES.rhoads, 14);
+const xs = sk.map(p => p[0]), ys = sk.map(p => p[1]);
+const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+const pad = 4;
+const right = Math.max(maxX, 72);
+const sketchBox = `${minX - pad} ${-maxY - pad} ${right - minX + 2 * pad} ${maxY - minY + 2 * pad}`;
+const sketchPath = 'M' + sk.map(([x, y]) => `${x.toFixed(2)},${(-y).toFixed(2)}`).join('L') + 'Z';
+// o braço e o headstock do esboço, só em linha
+const neckPath = 'M1.5,-2.2L46.8,-2.15L50,-3L63,-4.6L66.5,-3.7L71.5,2.6L65,2.7L60,2.2L54,2.05L49.5,2.25L46.8,2.15L1.5,2.2';
+
+const themeVars = id => {
+  const th = THEMES[id];
+  return `--th-bg:${th.bg};--th-ink:${th.ink};--th-muted:${th.muted};--th-title:${th.title}`;
+};
+---
+<header class="topbar">
+  <a class="brand" href={ui.home}><strong>Jackson</strong> · {ui.brand}</a>
+  <nav class="lang" aria-label={lang === 'pt' ? 'Idioma' : 'Language'}>
+    <a href="/" hreflang="pt-BR" aria-current={lang === 'pt' ? 'true' : undefined}>PT</a>
+    <a href="/en/" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+  </nav>
+</header>
+
+<!-- camada 0: o vídeo da abertura -->
+<canvas id="seq" aria-hidden="true"></canvas>
+
+<!-- camada 1: títulos gigantes que ficam ATRÁS da guitarra -->
+<div class="layer-back" aria-hidden="true">
+  {PROLOGO.beats.map((b, i) => b.title && (
+    <p class="title back outline" data-ch="prologo" data-b={i} style={`--len:${len(L(b.title))};color:${THEMES.prologo.ink}`}>{L(b.title)}</p>
+  ))}
+  {CHAPTERS.map(ch => ch.beats.map((b, i) => b.title && (
+    <p class:list={['title back', { split: b.split }]} data-ch={ch.id} data-b={i} data-counter={b.counter ? '' : undefined}
+       style={`--len:${len(L(b.title))};color:${THEMES[ch.id].title}`}>
+      {b.split
+        ? <><span class="half top">{L(b.title)}</span><span class="half bot">{L(b.title)}</span></>
+        : L(b.title)}
+    </p>
+  )))}
+</div>
+
+<!-- camada 2: a guitarra 3D -->
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<!-- camada 3: narração, títulos da frente e interface -->
+<main>
+  <section id="prologo" class="chapter" data-ch="prologo" data-n={PROLOGO.beats.length}
+           style={`--n:${PROLOGO.beats.length};${themeVars('prologo')}`} aria-labelledby="t-prologo">
+    <div class="pin">
+      <h2 id="t-prologo" class="sr-only">{L(PROLOGO.label)}</h2>
+      <svg class="sketch" data-ch="prologo" data-b="2" viewBox={sketchBox} aria-hidden="true">
+        <path class="sk-body" d={sketchPath} pathLength="1" />
+        <path class="sk-neck" d={neckPath} pathLength="1" />
+      </svg>
+      {PROLOGO.beats.map((b, i) => b.strike && (
+        <p class="strike" data-ch="prologo" data-b={i} aria-hidden="true"><s>{L(b.strike)}</s></p>
+      ))}
+      {PROLOGO.beats.map((b, i) => (
+        <p class:list={['beat', { hook: b.hook, still: b.kind === 'still' }]} data-ch="prologo" data-b={i}>
+          {b.cartela && <span class="cartela">{L(b.cartela)}</span>}
+          {b.hook ? L(b.hook) : L(b.text)}
+        </p>
+      ))}
+    </div>
+  </section>
+
+  <section id="abertura" class="chapter" data-ch="abertura" style={themeVars('abertura')} aria-labelledby="t-abertura">
+    <div class="pin">
+      <h1 id="t-abertura" class="sr-only">{L(ABERTURA.titleBack)} {L(ABERTURA.titleFront)}</h1>
+      <p class="title front" data-anim="back" aria-hidden="true" style={`--len:${len(L(ABERTURA.titleBack))}`}>{L(ABERTURA.titleBack)}</p>
+      <p class="title front" data-anim="front" aria-hidden="true" style={`--len:${len(L(ABERTURA.titleBack))}`}>{L(ABERTURA.titleFront)}</p>
+      <p class="beat is-static" data-beat="1">{L(ABERTURA.beat1)}</p>
+      <p class="beat is-static" data-beat="2">{L(ABERTURA.beat2)}</p>
+      <span class="hint" data-anim="hint" aria-hidden="true">{ui.hint}</span>
+    </div>
+  </section>
+
+  {CHAPTERS.map(ch => (
+    <section id={ch.id} class="chapter" data-ch={ch.id} data-n={ch.beats.length}
+             style={`--n:${ch.beats.length};${themeVars(ch.id)}`} aria-labelledby={`t-${ch.id}`}>
+      <div class="pin">
+        <h2 id={`t-${ch.id}`} class="sr-only">{lang === 'pt' ? 'Capítulo' : 'Chapter'} {ch.n} — {L(ch.label)}</h2>
+        <p class="chapter-tag" data-ch={ch.id} data-b="0">
+          <span class="num">{String(ch.n).padStart(2, '0')}</span> {L(ch.label)}
+        </p>
+        {ch.beats.map((b, i) => (
+          <p class:list={['beat', { hook: b.hook }]} data-ch={ch.id} data-b={i}>
+            {i === 0 && <span class="prev"><em>{ui.previously}:</em> {L(ch.previously)}</span>}
+            {b.cartela && <span class="cartela">{L(b.cartela)}</span>}
+            {b.hook ? L(b.hook) : L(b.text)}
+          </p>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section id="catalogo" class="chapter" data-ch="catalogo" style={themeVars('catalogo')} aria-labelledby="t-catalogo">
+    <div class="pin">
+      <h2 id="t-catalogo" class="cat-title">{ui.catalogTitle}</h2>
+      <div class="cat-ui">
+        <div class="cat-tabs" role="tablist" aria-label={ui.catalogHint}>
+          {CATALOGO.map((s, i) => (
+            <button role="tab" id={`tab-${s.id}`} class="cat-tab" data-shape={s.id} data-bg={s.bg}
+                    aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`card-${s.id}`}
+                    tabindex={i === 0 ? 0 : -1} style={`--c:${s.color}`}>{s.name}</button>
+          ))}
+        </div>
+        {CATALOGO.map((s, i) => (
+          <div role="tabpanel" id={`card-${s.id}`} class="cat-card" aria-labelledby={`tab-${s.id}`} hidden={i !== 0} style={`--c:${s.color}`}>
+            <p class="cat-year">{L(s.year)}</p>
+            <p class="cat-name">{s.name}</p>
+            <p class="cat-text">{L(s.text)}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <ol class="timeline">
+    {TIMELINE.map(e => <li><span class="y">{e.y}</span> {L(e.t)}</li>)}
+  </ol>
+  <p class="disclaimer">{ui.disclaimer}</p>
+  <p class="credits">{ui.credits}</p>
+</footer>
