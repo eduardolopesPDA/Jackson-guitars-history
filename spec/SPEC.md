@@ -127,8 +127,8 @@ Tópicos a pesquisar: a origem da marca (prólogo); madeiras; construção neck-
 |---|---|---|
 | 0. Briefing | esta spec | ✅ aprovada em 03/12/2026 |
 | 1. Conteúdo | documento de fatos com status e fontes (`docs/conteudo.md`) | ✅ 03/12/2026 (Warrior fora) |
-| 2. Roteiro | capítulos, batidas, textos e **coreografia da guitarra 3D** (`docs/roteiro.md`) | **explícita** ← estamos aqui |
-| 3. Identidade + guitarra | a guitarra 3D modelada + uma seção modelo funcionando | **explícita** |
+| 2. Roteiro | capítulos, batidas, textos e **coreografia da guitarra 3D** (`docs/roteiro.md`) | ✅ 03/12/2026 (Rhoads como guitarra principal; catálogo com transformação) |
+| 3. Identidade + guitarra | a guitarra 3D modelada + uma seção modelo funcionando (abertura) | **explícita** ← entregue em 03/12/2026, aguardando |
 | 4. Base | página com todos os capítulos | capturas |
 | 5. Filme | coreografia 3D completa, texto em camadas, partículas, rolagem automática | capturas |
 | 6. Fechamento | catálogo, `/fontes/`, créditos | capturas |
@@ -145,3 +145,12 @@ Tópicos a pesquisar: a origem da marca (prólogo); madeiras; construção neck-
 - [ ] A rolagem roda a 60 fps num notebook comum e não trava no celular.
 - [ ] Zero rolagem lateral e zero erros de console em 390, 820 e 1440 px.
 - [ ] Movimento reduzido: todos os capítulos legíveis, com imagem parada.
+
+## 11. Pendências
+
+- **Visual da guitarra (03/12/2026):** a animação foi aprovada, mas o Eduardo achou o modelo feio. Ela vai ser trocada mais tarde. Caminhos possíveis:
+  1. melhorar o modelo em código (proporções, bordas arredondadas, luz de estúdio, oclusão);
+  2. usar um modelo 3D pronto (glTF) com licença livre, separado nas mesmas peças;
+  3. modelar no Blender.
+
+  A coreografia move só peças com nome (`upper`, `lower`, `center`, `spine`, `board`, `pickups`, `bridge`, `strings`, `controls`, `block`). Qualquer modelo novo que siga esses nomes entra sem mudar a animação.
