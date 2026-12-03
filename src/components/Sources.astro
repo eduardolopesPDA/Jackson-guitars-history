@@ -1,0 +1,68 @@
+---
+/* Página de fontes, em um idioma. Dados: src/data/sources.js */
+import { SOURCES_UI, STATUSES, SOURCE_GROUPS, LEFT_OUT, FIXES } from '../data/sources.js';
+import { UI } from '../data/content.js';
+
+const { lang = 'pt' } = Astro.props;
+const s = SOURCES_UI[lang];
+const ui = UI[lang];
+const L = o => (o ? o[lang] : '');
+---
+<header class="topbar">
+  <a class="brand" href={s.home}><strong>Jackson</strong> · {ui.brand}</a>
+  <nav class="lang" aria-label={lang === 'pt' ? 'Idioma' : 'Language'}>
+    <a href="/fontes/" hreflang="pt-BR" aria-current={lang === 'pt' ? 'true' : undefined}>PT</a>
+    <a href="/en/sources/" hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+  </nav>
+</header>
+
+<main class="sources">
+  <a class="back" href={s.home}>{s.back}</a>
+  <h1>{s.title}</h1>
+  <p class="lead">{s.intro}</p>
+
+  <section aria-labelledby="h-status">
+    <h2 id="h-status">{s.statusTitle}</h2>
+    <dl class="statuses">
+      {STATUSES.map(st => (<div><dt>{L(st.k)}</dt><dd>{L(st.d)}</dd></div>))}
+    </dl>
+  </section>
+
+  <section aria-labelledby="h-used">
+    <h2 id="h-used">{s.usedTitle}</h2>
+    {SOURCE_GROUPS.map(g => (
+      <>
+        <h3>{L(g.name)}</h3>
+        <ul class="refs">
+          {g.items.map(([title, url, note]) => (
+            <li><a href={url} rel="noopener noreferrer" target="_blank">{title}</a>{note && <span class="note"> · {L(note)}</span>}</li>
+          ))}
+        </ul>
+      </>
+    ))}
+  </section>
+
+  <section aria-labelledby="h-fixes">
+    <h2 id="h-fixes">{s.fixesTitle}</h2>
+    <ul class="fixes">
+      {FIXES.map(([myth, fact]) => (<li><s>{L(myth)}</s> {L(fact)}</li>))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-left">
+    <h2 id="h-left">{s.leftTitle}</h2>
+    <ul class="plain">{LEFT_OUT.map(x => <li>{L(x)}</li>)}</ul>
+  </section>
+
+  <section aria-labelledby="h-blocked">
+    <h2 id="h-blocked">{s.blockedTitle}</h2>
+    <p>{s.blocked}</p>
+  </section>
+
+  <section aria-labelledby="h-img">
+    <h2 id="h-img">{s.imagesTitle}</h2>
+    <p>{s.images}</p>
+  </section>
+
+  <p class="small">{s.researched} {ui.disclaimer}</p>
+</main>

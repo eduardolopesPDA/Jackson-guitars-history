@@ -3,7 +3,7 @@ import '@fontsource/anton';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 
-const { title, description, lang = 'pt-BR' } = Astro.props;
+const { title, description, lang = 'pt-BR', alt = { pt: '/', en: '/en/' } } = Astro.props;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -14,8 +14,8 @@ const { title, description, lang = 'pt-BR' } = Astro.props;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b0b0c" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" hreflang="pt-BR" href={new URL('/', Astro.site)} />
-    <link rel="alternate" hreflang="en" href={new URL('/en/', Astro.site)} />
+    <link rel="alternate" hreflang="pt-BR" href={new URL(alt.pt, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(alt.en, Astro.site)} />
   </head>
   <body>
     <slot />
