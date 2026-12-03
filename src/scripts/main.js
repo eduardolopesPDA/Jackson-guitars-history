@@ -29,8 +29,9 @@ const root = document.documentElement;
 export async function boot() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  let lenis = null;
   if (!reduced) {
-    const lenis = new Lenis({ lerp: 0.1 });
+    lenis = new Lenis({ lerp: 0.1 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -69,8 +70,17 @@ export async function boot() {
 
   /* ---------- batidas de cada capítulo ---------- */
   const active = {};
+  const cutFx = document.querySelector('.cut-fx');
+  function cutReaction(id) {
+    if (reduced || !cutFx) return;
+    cutFx.className = 'cut-fx';
+    void cutFx.offsetWidth; // reinicia a animação
+    cutFx.classList.add('run-' + id);
+  }
   function setBeat(id, idx, p) {
     if (active[id] !== idx) {
+      const before = active[id];
+      if (before >= 0 && idx >= 0) cutReaction(id);
       active[id] = idx;
       for (const el of document.querySelectorAll(`[data-ch="${id}"][data-b]`)) {
         el.classList.toggle('is-on', +el.dataset.b === idx);
@@ -185,16 +195,77 @@ export async function boot() {
   const { createStage } = await import('./guitar/stage.js');
   const { createWorld } = await import('./guitar/world.js');
   const { createCatalog } = await import('./guitar/catalog.js');
+  const { createFx } = await import('./guitar/fx.js');
   const stage = createStage(document.getElementById('stage'));
+  let fx = null;
   if (stage) {
-    world = createWorld(stage);
+    fx = createFx(stage);
+    world = createWorld(stage, fx, { reduced });
     catalog = createCatalog(stage, {
       onShape: shape => {
         if (themeNow && themeNow.startsWith('catalogo')) applyTheme('catalogo', (CATALOGO.find(s => s.id === shape) || {}).bg);
       },
     });
     update();
-    gsap.ticker.add(() => stage.render());
+    gsap.ticker.add((_, dt) => {
+      if (fx.update(dt / 1000)) stage.invalidate();
+      stage.render();
+    });
   }
+
+  setupNav(lenis);
+  setupFilm(lenis, reduced);
   ScrollTrigger.refresh();
+}
+
+/* ---------- barra de capítulos ---------- */
+function setupNav(lenis) {
+  for (const a of document.querySelectorAll('.progress a')) {
+    const sec = document.getElementById(a.dataset.target);
+    ScrollTrigger.create({
+      trigger: sec, start: 'top 50%', end: 'bottom 50%',
+      onToggle: st => { if (st.isActive) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); },
+      onLeave: () => a.classList.add('done'),
+      onEnterBack: () => a.classList.remove('done'),
+    });
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(sec, { duration: 1.4 });
+      else sec.scrollIntoView();
+    });
+  }
+}
+
+/* ---------- assistir como filme ---------- */
+// rola sozinho a ~5,5 s por tela e para com qualquer gesto ou ao chegar no catálogo
+function setupFilm(lenis, reduced) {
+  const btn = document.querySelector('.film');
+  const end = document.getElementById('catalogo');
+  if (!btn || !end) return;
+  let playing = false;
+  const label = () => {
+    btn.setAttribute('aria-pressed', String(playing));
+    btn.textContent = playing ? btn.dataset.pause : btn.dataset.watch;
+  };
+  const stop = () => { if (playing) { playing = false; label(); } };
+  const tick = (_, dt) => {
+    if (!playing) return;
+    const limit = end.offsetTop + end.offsetHeight * 0.25;
+    const y = (lenis ? lenis.scroll : scrollY) + (innerHeight / 5.5) * (dt / 1000);
+    if (y >= limit) { stop(); return; }
+    if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+    else window.scrollTo(0, y);
+  };
+  gsap.ticker.add(tick);
+  btn.addEventListener('click', () => { playing = !playing; label(); });
+  // qualquer gesto da pessoa devolve o controle
+  for (const ev of ['wheel', 'touchstart']) addEventListener(ev, stop, { passive: true });
+  addEventListener('keydown', e => { if (e.target !== btn) stop(); });
+  addEventListener('pointerdown', e => { if (!btn.contains(e.target)) stop(); });
+  ScrollTrigger.create({
+    trigger: end, start: 'top 60%',
+    onToggle: st => document.body.classList.toggle('at-end', st.isActive || st.progress >= 1),
+    end: 'max',
+  });
+  label();
 }

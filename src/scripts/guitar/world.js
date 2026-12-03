@@ -29,7 +29,9 @@ const BLUE = new THREE.Color(0x3d7bff);
 const CYAN = new THREE.Color(0x6fd0ff);
 const WHITE = new THREE.Color(0xffffff);
 
-export function createWorld(stage) {
+const SPARK_FROM = new THREE.Vector3();
+
+export function createWorld(stage, fx = null, { reduced = false } = {}) {
   const { guitar, lights } = stage;
   const P = guitar.parts;
   const M = guitar.materials;
@@ -150,6 +152,25 @@ export function createWorld(stage) {
 
     // catálogo: o corpo da construção sai, o do catálogo entra
     guitar.catalog.group.visible = cat >= 0.02;
+
+    /* ---- partículas (nenhuma com movimento reduzido) ---- */
+    if (fx) {
+      const inBuild = T > 0 && cat < 0.5 && !reduced;
+      const laserOn = P.laser.visible && range(p2, 0.03, 0.24) < 1 && p2 > 0.03;
+      if (laserOn) P.laser.children[1].getWorldPosition(SPARK_FROM);
+      else guitar.root.getWorldPosition(SPARK_FROM);
+      fx.set(inBuild ? {
+        // serragem: chuva fina na madeira; mais forte quando o excesso cai e na lixa
+        dust: T < 1.02 ? 0.55 * range(p1, 0, 0.08) : bump(p2, CUT - 0.02, CUT + 0.03, 0.74, 0.82),
+        // faíscas: na ponta do laser (cap. 2) e ao longo da guitarra quando ela "acende" (cap. 4)
+        spark: laserOn ? 0.55 : glow,
+        sparkFrom: SPARK_FROM,
+        sparkSpread: laserOn ? 0 : 48,
+        sparkColor: laserOn ? 0xff7a2a : 0x9fd0ff,
+        haze: range(p5, 0, 0.2),
+        motes: range(p5, 0.27, 0.4),
+      } : { dust: 0, spark: 0, haze: 0, motes: 0 });
+    }
     stage.invalidate();
   }
 

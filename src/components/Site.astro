@@ -32,6 +32,17 @@ const themeVars = id => {
   </nav>
 </header>
 
+<nav class="progress" aria-label={ui.chapters}>
+  <ol>
+    {CHAPTERS.map(ch => (
+      <li><a href={`#${ch.id}`} data-target={ch.id}><span class="lbl">{L(ch.label)}</span><span class="dot"></span></a></li>
+    ))}
+    <li><a href="#catalogo" data-target="catalogo"><span class="lbl">{ui.models}</span><span class="dot"></span></a></li>
+  </ol>
+</nav>
+
+<button class="film" type="button" aria-pressed="false" data-watch={ui.watch} data-pause={ui.pause}>{ui.watch}</button>
+
 <!-- camada 0: o vídeo da abertura -->
 <canvas id="seq" aria-hidden="true"></canvas>
 
@@ -52,6 +63,9 @@ const themeVars = id => {
 
 <!-- camada 2: a guitarra 3D -->
 <canvas id="stage" aria-hidden="true"></canvas>
+
+<!-- reação ao corte entre batidas (acima da guitarra, abaixo do texto) -->
+<div class="cut-fx" aria-hidden="true"></div>
 
 <!-- camada 3: narração, títulos da frente e interface -->
 <main>

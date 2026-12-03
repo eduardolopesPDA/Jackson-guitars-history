@@ -129,8 +129,8 @@ Tópicos a pesquisar: a origem da marca (prólogo); madeiras; construção neck-
 | 1. Conteúdo | documento de fatos com status e fontes (`docs/conteudo.md`) | ✅ 03/12/2026 (Warrior fora) |
 | 2. Roteiro | capítulos, batidas, textos e **coreografia da guitarra 3D** (`docs/roteiro.md`) | ✅ 03/12/2026 (Rhoads como guitarra principal; catálogo com transformação) |
 | 3. Identidade + guitarra | a guitarra 3D modelada + a abertura | ✅ 03/12/2026 (a abertura depois virou vídeo de IA) |
-| 4. Base | página inteira em PT e EN: prólogo, abertura, 5 capítulos de construção com a guitarra 3D e o catálogo com a transformação | capturas ← entregue em 03/12/2026 |
-| 5. Filme | coreografia 3D completa, texto em camadas, partículas, rolagem automática | capturas |
+| 4. Base | página inteira em PT e EN: prólogo, abertura, 5 capítulos de construção com a guitarra 3D e o catálogo com a transformação | ✅ 03/12/2026 |
+| 5. Filme | partículas (serragem, faíscas, fumaça, poeira de luz), reação ao corte por capítulo, barra de capítulos e "Assistir como filme"; **sem som** (decisão de 03/12/2026) | capturas ← entregue em 03/12/2026 |
 | 6. Fechamento | catálogo, `/fontes/`, créditos | capturas |
 | 7. Revisão | 390 / 820 / 1440 px + movimento reduzido | relatório |
 | 8. Entrega | commit, publicação, README (sem setup) | **explícita a cada commit, push e deploy** |
@@ -162,4 +162,4 @@ Tópicos a pesquisar: a origem da marca (prólogo); madeiras; construção neck-
   - No celular, o frame é **girado 90°** para a guitarra ficar em pé.
   - A guitarra 3D em código continua no projeto: ela vira o bloco cru do capítulo 1 e é construída nos capítulos 1 a 5 (`world.js`). O estado "explodido" da abertura em código foi removido (está no histórico do Git).
 - **Vídeos dos capítulos (03/12/2026):** foram passadas ao Eduardo specs de vídeo para os capítulos 1 a 5, com menos de 4.000 caracteres cada, fora do Git. Se algum vídeo sair bom, ele substitui a guitarra em código daquele capítulo. Se não, fica o código.
-- **Etapa 5 (filme):** partículas (serragem, faíscas, poeira), barra de progresso com os capítulos, rolagem automática ("Assistir como filme") e som opcional.
+- **Som:** o site fica sem som (decisão de 03/12/2026).
